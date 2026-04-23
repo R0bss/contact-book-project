@@ -67,6 +67,7 @@ def remove_contato(tipo, informacao):
         if contato[tipo] == informacao:
             listagem_contatos.remove(contato)
             remove = True
+            print("Contato removido com sucesso!!!")
     if not remove:
         print("Não existe contato digitado, ou valor invalido inserido, digite novamente")
 
@@ -157,6 +158,19 @@ def options(opcoes_agenda):
             else:
                 print("Valor invalido, digite novamente (email, nome, numero)")
 
+    if opcoes_agenda == "5":
+        if len(listagem_contatos) == 0:
+            print("Não há contatos cadastrados como favoritos na listagem de contatos")
+        else:
+            for i, contato in enumerate(listagem_contatos):
+                if i == 0:
+                    print(" ")
+                    print("=================================")
+                if contato['favorite']:
+                    print("Nome: ", contato['name'])
+                    print("Telefone: ", contato['phone'])
+                    print("E-mail: ", contato['email'])
+                    print("=================================")
 
     if opcoes_agenda != "6":
         while True:
@@ -167,5 +181,6 @@ def options(opcoes_agenda):
                 break
             else:
                 print("Valor invalido, digite novamente (voltar ou encerrar)")
+
 
 init()
