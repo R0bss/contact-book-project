@@ -70,6 +70,7 @@ def init():
     print("3 - Editar Contato")
     print("4 - Remover Contato")
     print("5 - Visualizar Contatos Favoritos")
+    print("6 - Encerrar")
 
     opcoes_agenda = input("O que voce deseja fazer? ")
     options(opcoes_agenda)
@@ -129,13 +130,14 @@ def options(opcoes_agenda):
                 change_contato()
                 break
 
-    while True:
-        return_menu = input("Deseja voltar ao menu ou encerrar? (voltar, encerrar): ")
-        if return_menu == "voltar":
-            init()
-        elif return_menu == "encerrar":
-            break
-        else:
-            print("Valor invalido, digite novamente (voltar ou encerrar)")
-            
+    if opcoes_agenda != "6":
+        while True:
+            return_menu = input("Deseja voltar ao menu ou encerrar? (voltar, encerrar): ")
+            if return_menu == "voltar":
+                init()
+            elif return_menu == "encerrar":
+                break
+            else:
+                print("Valor invalido, digite novamente (voltar ou encerrar)")
+
 init()
