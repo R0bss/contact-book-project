@@ -41,13 +41,13 @@ The application must:
 
 Use this checklist to track the development progress:
 
-- [ ] Display a list of available options and allow the user to choose an action
-- [ ] Implement the functionality to add a contact
-- [ ] Develop a view to display all registered contacts
-- [ ] Create the functionality to edit an existing contact
-- [ ] Implement the option to mark or unmark a contact as favorite
-- [ ] Develop a view to display favorite contacts
-- [ ] Create the functionality to delete a contact
+- [x] Display a list of available options and allow the user to choose an action
+- [x] Implement the functionality to add a contact
+- [x] Develop a view to display all registered contacts
+- [x] Create the functionality to edit an existing contact
+- [x] Implement the option to mark or unmark a contact as favorite
+- [x] Develop a view to display favorite contacts
+- [x] Create the functionality to delete a contact
 
 ## Technologies
 
