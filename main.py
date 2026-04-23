@@ -64,56 +64,78 @@ def change_contato(tipo, informacao):
 listagem_contatos = [{'name': 'Roberto', 'phone': "1234", 'email': "roberto@email.com", 'favorite': True},
                       {'name': "Luiz", 'phone': "4321", 'email': "luiz@email.com", 'favorite': False}]
 
+def init():
+    print("1 - Visualizar Listagem de Contatos")
+    print("2 - Adicionar Contato")
+    print("3 - Editar Contato")
+    print("4 - Remover Contato")
+    print("5 - Visualizar Contatos Favoritos")
 
-print("1 - Visualizar Listagem de Contatos")
-print("2 - Adicionar Contato")
-print("3 - Editar Contato")
-print("4 - Remover Contato")
-print("5 - Visualizar Contatos Favoritos")
+    opcoes_agenda = input("O que voce deseja fazer? ")
+    options(opcoes_agenda)
 
-opcoes_agenda = input("O que voce deseja fazer? ")
+def options(opcoes_agenda):
+    if opcoes_agenda == "1":
+        if len(listagem_contatos) == 0:
+            print("Não há contatos cadastrados na listagem de contatos")
+        else:
+            for i, contato in enumerate(listagem_contatos):
+                if i == 0:
+                    print(" ")
+                    print("=================================")
+                print("Nome: ", contato['name'])
+                print("Telefone: ", contato['phone'])
+                print("E-mail: ", contato['email'])
+                if contato['favorite']:
+                    print("Favorito: ", "Sim")
+                else:
+                    print("Favorito: ", "Não")
+                print("=================================")
 
-if opcoes_agenda == "1":
-    if len(listagem_contatos) == 0:
-        print("Não há contatos cadastrados na listagem de contatos")
-    else:
-        for contato in listagem_contatos:
-            print(contato)
+    if opcoes_agenda == "2":
+        nome = input("Qual o nome do contato? ")
+        telefone = validate_phone()
+        email = validate_email()
+        favorito = validate_favorite()
 
-if opcoes_agenda == "2":
-    nome = input("Qual o nome do contato? ")
-    telefone = validate_phone()
-    email = validate_email()
-    favorito = validate_favorite()
+        listagem_contatos.append({'name': nome, 'phone': telefone, 'email': email, 'favorite': favorito})
 
-    listagem_contatos.append({'name': nome, 'phone': telefone, 'email': email, 'favorite': favorito})
+        print("Contato cadastrado com sucesso!!!")
+        print("===================================")
+        print(f"Nome do contato adicionado: {listagem_contatos[-1]['name']}")
+        print(f"Telefone do contato adicionado: {listagem_contatos[-1]['phone']}")
+        print(f"E-mail do contato adicionado: {listagem_contatos[-1]['email']}")
+        print(f"Contato é Favorito: {listagem_contatos[-1]['favorite']}")
+        print("===================================")
 
-    print("Contato cadastrado com sucesso!!!")
-    print("===================================")
-    print(f"Nome do contato adicionado: {listagem_contatos[-1]['name']}")
-    print(f"Telefone do contato adicionado: {listagem_contatos[-1]['phone']}")
-    print(f"E-mail do contato adicionado: {listagem_contatos[-1]['email']}")
-    print(f"Contato é Favorito: {listagem_contatos[-1]['favorite']}")
-    print("===================================")
+    if opcoes_agenda == "3":
+        while True:
+            tipo_contato = input("Deseja procurar o contato por email, numero ou nome? ")
 
+            if tipo_contato == "email":
+                email_contato = input("Digite o email do contato: ")
+                change_contato("email", email_contato)
+                break
+            elif tipo_contato == "nome":
+                nome_contato = input("Digite o nome do contato: ")
+                change_contato("name", nome_contato)
+                break
+            elif tipo_contato == "numero":
+                numero_contato = input("Digite o numero do contato: ")
+                change_contato("phone", numero_contato)
+                break
+            else:
+                print("Valor invalido, digite novamente (email, nome, numero)")
+                change_contato()
+                break
 
-if opcoes_agenda == "3":
     while True:
-        tipo_contato = input("Deseja procurar o contato por email, numero ou nome? ")
-
-        if tipo_contato == "email":
-            email_contato = input("Digite o email do contato: ")
-            change_contato("email", email_contato)
-            break
-        elif tipo_contato == "nome":
-            nome_contato = input("Digite o nome do contato: ")
-            change_contato("name", nome_contato)
-            break
-        elif tipo_contato == "numero":
-            numero_contato = input("Digite o numero do contato: ")
-            change_contato("phone", numero_contato)
+        return_menu = input("Deseja voltar ao menu ou encerrar? (voltar, encerrar): ")
+        if return_menu == "voltar":
+            init()
+        elif return_menu == "encerrar":
             break
         else:
-            print("Valor invalido, digite novamente (email, nome, numero)")
-            change_contato()
-            break
+            print("Valor invalido, digite novamente (voltar ou encerrar)")
+            
+init()
