@@ -61,6 +61,16 @@ def change_contato(tipo, informacao):
         else:
             print("Não existe contato digitado, ou valor invalido inserido, digite novamente")
 
+def remove_contato(tipo, informacao):
+    remove = False
+    for contato in listagem_contatos:
+        if contato[tipo] == informacao:
+            listagem_contatos.remove(contato)
+            remove = True
+    if not remove:
+        print("Não existe contato digitado, ou valor invalido inserido, digite novamente")
+
+
 listagem_contatos = [{'name': 'Roberto', 'phone': "1234", 'email': "roberto@email.com", 'favorite': True},
                       {'name': "Luiz", 'phone': "4321", 'email': "luiz@email.com", 'favorite': False}]
 
@@ -127,8 +137,26 @@ def options(opcoes_agenda):
                 break
             else:
                 print("Valor invalido, digite novamente (email, nome, numero)")
-                change_contato()
+
+    if opcoes_agenda == "4":
+        while True:
+            tipo_contato = input("Deseja procurar o contato por qual meio? (nome, email, numero) ou 'voltar' ")
+
+            if tipo_contato == "email":
+                email_contato = input("Digite o email do contato: ")
+                remove_contato("email", email_contato)
                 break
+            elif tipo_contato == "nome":
+                nome_contato = input("Digite o nome do contato: ")
+                remove_contato("name", nome_contato)
+                break
+            elif tipo_contato == "numero":
+                numero_contato = input("Digite o numero do contato: ")
+                remove_contato("phone", numero_contato)
+                break
+            else:
+                print("Valor invalido, digite novamente (email, nome, numero)")
+
 
     if opcoes_agenda != "6":
         while True:
